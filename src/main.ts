@@ -39,7 +39,9 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document);
 
   const port = config.get<number>('PORT') ?? 3004;
-  await app.listen(port);
+  // Só localhost: este serviço só deve ser alcançado pelo gateway, na mesma máquina — nunca
+  // diretamente pela rede (ver plano de modo Servidor/Cliente, seção de hardening).
+  await app.listen(port, '127.0.0.1');
   console.log(`🚀 API rodando em http://localhost:${port}/api`);
   console.log(`📘 Swagger em      http://localhost:${port}/api/docs`);
 }
